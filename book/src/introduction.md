@@ -57,6 +57,7 @@ usually have it. The book explains the ideas in its own words and does not repro
 
 ## Ground rules
 
-- The project is under the MIT license, and is written from the standard. It does not copy other implementations.
+- The project is under the MIT license (copyright Numerius Engineering LLC), and is written from the standard. It does
+  not copy other implementations.
 - **Radio transmission is regulated.** Everything here is meant to run over coaxial cables until you have established
   what you are allowed to radiate where you are.
