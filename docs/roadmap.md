@@ -4,8 +4,8 @@ M0 and M1 need no board and can run side by side. Versions follow features; **1.
 
 | | Milestone | Done when |
 |---|---|---|
-| M0 | AP daemon on a PC over `mac80211_hwsim` | a `wpa_supplicant` station joins with WPA2 and pings through TAP |
-| M1 | Rust model of the OFDM transmitter and receiver | it matches the standard's encoding example and decodes its own frames with added noise and frequency offset |
+| M0 | AP daemon on a PC over `mac80211_hwsim` (built; test not yet run) | a `wpa_supplicant` station joins with WPA2 and pings through TAP |
+| M1 | **Done (0.1.0).** Rust model of the OFDM transmitter and receiver | it matches the standard's encoding example and decodes its own frames with added noise and frequency offset |
 | M2 | A beacon from the board, over a cable | a USB adapter in monitor mode shows it |
 | M3 | Recording on the board | the model decodes frames recorded from a commercial device |
 | M4 | Receiver in the FPGA | it matches the model on the test vectors and receives live frames |

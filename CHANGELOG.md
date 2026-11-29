@@ -2,6 +2,15 @@
 
 Versions count features on the way to 1.0.0, the first release with working Wi-Fi.
 
+## 0.4.0 (2026-11-28)
+
+The access point daemon, `wifinator-ap`.
+
+- Runs `wifi-mac` between a TAP interface and a radio; open or WPA2 networks, on a Wi-Fi channel or any frequency.
+- The first radio is the Linux simulation `mac80211_hwsim`; `scripts/hwsim-test.sh` joins `wpa_supplicant` to it.
+- Tested with stand-in devices. **The `hwsim` test needs root and has not been run**, so the module's message numbers
+  and the whole join with independent software are unconfirmed (milestone M0 is not yet met).
+
 ## 0.3.0 (2026-11-28)
 
 The access point's protocol logic (`wifi-mac`), with no input or output of its own.

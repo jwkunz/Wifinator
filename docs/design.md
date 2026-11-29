@@ -1,6 +1,7 @@
 # Design
 
-Draft of 2026-11-28. Nothing here is built or measured yet.
+Draft of 2026-11-28. The Rust model of the PHY and the access point software exist; nothing in the FPGA is built or
+measured yet.
 
 ## Scope of the first release
 
@@ -65,6 +66,15 @@ PC ([decision 0001](decisions/0001-linux-interface.md)).
 HLS code uses fixed point, so that no floating-point cores are pulled in. A block moves to HLS only if it meets its
 latency budget.
 
+## Software
+
+| Crate | Contents |
+|---|---|
+| `wifi-phy` | reference model of the OFDM PHY |
+| `wifi-sim` | channel simulator, packet error measurements, the book's figures |
+| `wifi-mac` | the access point's protocol logic, without I/O; WPA2 with RustCrypto primitives (MIT or Apache-2.0) |
+| `wifi-ap` | the daemon: TAP, event loop, `hwsim` radio |
+
 ## Verification
 
 A Rust model of the transmitter and receiver comes first. It produces the test vectors for the Verilog and HLS test
@@ -73,9 +83,8 @@ and against commercial devices.
 
 ## Open
 
-- Crypto: WPA2 needs AES and SHA-1, which `hardroxide-crypto` lacks. Proposed: the RustCrypto crates (MIT or
-  Apache-2.0) rather than our own.
 - Gain control design.
 - RF front end: LNA, PA, band filter, switch or two antennas.
 - Whether the board's Linux image has TUN enabled.
+- Group key renewal and fragment reception (the standard requires both).
 - The copyright holder to name in `LICENSE`.

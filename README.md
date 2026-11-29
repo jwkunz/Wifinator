@@ -6,12 +6,14 @@ the access point itself written in Rust.
 
 **[Read the book](https://jwkunz.github.io/Wifinator/)**: the theory and practice behind the project, for students.
 
-**Status: under construction.** The Rust model of the radio's physical layer works in simulation; nothing runs on
-the board yet. See the [changelog](CHANGELOG.md).
+**Status: under construction.** The Rust model of the radio's physical layer works in simulation, and the access
+point daemon passes its own tests; it has not yet met independent Wi-Fi software, and nothing runs on the board. See
+the [changelog](CHANGELOG.md).
 
 ```console
 $ cargo test                                      # the standard's example is checked if you have its vectors
 $ cargo run --release -p wifi-sim --bin per       # packet error ratio against signal to noise ratio
+$ cargo build --release -p wifi-ap && sudo scripts/hwsim-test.sh   # a real station joins, over simulated radios
 ```
 
 - [Design](docs/design.md) and [roadmap](docs/roadmap.md)

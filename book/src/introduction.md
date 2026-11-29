@@ -5,7 +5,7 @@ AMD RFSoC 4x2 board. This book explains how it works and how it was built. It is
 of electrical and computer engineering.
 
 > **Work in progress.** The project is on its way to version 1.0.0, the first release with working Wi-Fi. So far the
-> *model* of the radio's physical layer exists and runs on a computer. The access point software, the FPGA logic and
+> *model* of the radio's physical layer and the access point software exist and run on a computer. The FPGA logic and
 > operation on the board are not built yet, and their chapters will appear as they are.
 
 ## The goal
@@ -47,7 +47,8 @@ $ cargo test
 $ cargo run --release -p wifi-sim --bin per -- --rate 24 --frames 200
 ```
 
-You need only a Rust toolchain for everything described so far; no board and no vendor tools.
+You need only a Rust toolchain for most of what is described so far; no board and no vendor tools. (One test of the
+access point uses Linux's simulated radios and administrator rights.)
 
 The standard itself is **IEEE Std 802.11**; this project works from the 2016 edition, and clause numbers in this book
 refer to it. IEEE makes many 802 standards available at no charge through its GET program, and university libraries

@@ -20,6 +20,7 @@
 - [Frames and joining a network](mac/frames.md)
 - [The access point's duties](mac/access-point.md)
 - [Security: WPA2](mac/security.md)
+- [Meeting Linux, and testing without a radio](mac/linux.md)
 
 # Engineering practice
 

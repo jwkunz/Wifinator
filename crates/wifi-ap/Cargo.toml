@@ -1,0 +1,18 @@
+[package]
+name = "wifi-ap"
+description = "The Wifinator access point daemon: the MAC between a radio and a TAP interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "wifinator-ap"
+path = "src/main.rs"
+
+[dependencies]
+wifi-mac.workspace = true
+wifi-phy.workspace = true
+# System calls and the kernel's random generator (MIT or Apache-2.0).
+getrandom = "0.3"
+libc = "0.2"
