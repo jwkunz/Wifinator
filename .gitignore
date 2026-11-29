@@ -1,0 +1,4 @@
+target/
+# The standard and anything extracted from it stay local (IEEE copyright).
+reference/
+*.pdf
