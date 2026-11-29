@@ -2,6 +2,18 @@
 
 Versions count features on the way to 1.0.0, the first release with working Wi-Fi.
 
+## 0.3.0 (2026-11-28)
+
+The access point's protocol logic (`wifi-mac`), with no input or output of its own.
+
+- Beacons, probes, authentication, association, data forwarding to and between stations, power saving, a simple rate
+  control, and open or WPA2-PSK (CCMP) networks.
+- Key derivation, the four-way handshake and CCMP match the test vectors of IEEE Std 802.11-2016 Annex J; the key wrap
+  matches RFC 3394. **Not independently reviewed.**
+- Tested against a test station written for the purpose, not yet against independent Wi-Fi software.
+- Not supported, deliberately or not yet: fragmentation (required by the standard; refused here), group key renewal,
+  protected management frames, QoS, 802.11b stations.
+
 ## 0.2.0 (2026-11-28)
 
 The book, published at <https://jwkunz.github.io/Wifinator/>.

@@ -15,6 +15,12 @@
 - [Channel estimation and tracking](phy/equalisation.md)
 - [Soft decisions and the Viterbi decoder](phy/decoding.md)
 
+# The access point
+
+- [Frames and joining a network](mac/frames.md)
+- [The access point's duties](mac/access-point.md)
+- [Security: WPA2](mac/security.md)
+
 # Engineering practice
 
 - [Knowing that it is right](practice/verification.md)
