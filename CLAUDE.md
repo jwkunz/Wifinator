@@ -24,9 +24,10 @@ changes. `scripts/build-site.sh` must pass.
 
 ## The standard
 
-IEEE Std 802.11-2016 (the maintainer's own copy; ask for its path, never commit it or tables copied from it).
-`scripts/extract_annex_vectors.py <pdf>` writes the Annex I test vectors to `reference/`, which git ignores; the
-tests that use them are skipped without them.
+IEEE Std 802.11-2016, the maintainer's own copy, at `reference/ieee_802.11-2016.pdf`. `reference/` is ignored by git:
+**the repository is public, so never commit the standard or tables copied from it.**
+`scripts/extract_annex_vectors.py reference/ieee_802.11-2016.pdf` writes the test vectors to `reference/vectors/`;
+the tests that use them are skipped without them.
 
 ## The FPGA
 
