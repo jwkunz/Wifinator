@@ -2,6 +2,14 @@
 
 Versions count features on the way to 1.0.0, the first release with working Wi-Fi.
 
+## 0.2.0 (2026-11-28)
+
+The book, published at <https://jwkunz.github.io/Wifinator/>.
+
+- Chapters on complex baseband, OFDM, the frame, coding and mapping, synchronisation, channel estimation, soft
+  decisions and Viterbi decoding, verification and measurement, with excerpts taken from the source and exercises.
+- `book_figures` generates the measured chart and tables.
+
 ## 0.1.0 (2026-11-28)
 
 The reference model of the OFDM PHY in Rust (milestone M1).

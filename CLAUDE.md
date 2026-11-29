@@ -11,7 +11,16 @@ are in `docs/decisions/`. Update them when a decision changes.
 - The project starts at 0.0.0. Each added feature raises the version (the minor number; fixes the patch number) in
   the workspace `Cargo.toml`, with an entry in `CHANGELOG.md` and a `vX.Y.Z` tag.
 - **1.0.0 is the first release with working Wi-Fi** on the board.
-- Commit as you go. The remote is the private repository `jwkunz/Wifinator`.
+- Commit as you go. The remote is the **public** repository `jwkunz/Wifinator`: pushing publishes.
+
+## The book
+
+`book/src/` (mdBook, published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`) teaches the
+project to undergraduate ECE students; it ships complete with 1.0.0. **Every feature updates its chapters in the same
+change.** Quote code with `{{#include ...:anchor}}` and `// ANCHOR:` comments, never by copying. Explain the standard in
+our own words and cite clauses; do not reproduce its text, figures or tables of vectors. Measured figures come from
+`cargo run --release -p wifi-sim --bin book_figures` (about 10 minutes); run it again when receiver performance
+changes. `scripts/build-site.sh` must pass.
 
 ## The standard
 

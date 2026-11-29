@@ -1,0 +1,44 @@
+/* Charts. Colours have a light and a dark set, chosen with the book's theme. */
+.per-chart {
+    --surface: #ffffff;
+    --text: #191919;
+    --muted: #666666;
+    --grid: #e6e6e6;
+    --s1: #257de0;
+    --s2: #f47230;
+    --s3: #00b894;
+    --s4: #f2a600;
+    width: 100%;
+    height: auto;
+    font-family: system-ui, sans-serif;
+}
+html.coal .per-chart,
+html.navy .per-chart,
+html.ayu .per-chart {
+    --surface: #161923;
+    --text: #efefef;
+    --muted: #9c9c9c;
+    --grid: #2e3240;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --s4: #d28e05;
+}
+.per-chart .surface { fill: var(--surface); }
+.per-chart .grid { stroke: var(--grid); stroke-width: 1; }
+.per-chart .criterion { stroke: var(--muted); stroke-width: 1; }
+.per-chart .tick { fill: var(--muted); font-size: 12px; }
+.per-chart .title { fill: var(--text); font-size: 13px; }
+.per-chart .label { fill: var(--text); font-size: 12px; font-weight: 600; }
+.per-chart .key { stroke: var(--muted); stroke-width: 2; }
+.per-chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.per-chart line.s1, .per-chart polyline.s1 { stroke: var(--s1); stroke-width: 2; }
+.per-chart line.s2, .per-chart polyline.s2 { stroke: var(--s2); stroke-width: 2; }
+.per-chart line.s3, .per-chart polyline.s3 { stroke: var(--s3); stroke-width: 2; }
+.per-chart line.s4, .per-chart polyline.s4 { stroke: var(--s4); stroke-width: 2; }
+.per-chart circle.s1 { fill: var(--s1); }
+.per-chart circle.s2 { fill: var(--s2); }
+.per-chart circle.s3 { fill: var(--s3); }
+.per-chart circle.s4 { fill: var(--s4); }
+.per-chart .hit { fill: transparent; }
+.per-chart .point:hover .dot { r: 4.5; }

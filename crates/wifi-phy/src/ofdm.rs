@@ -35,6 +35,7 @@ pub fn polarity(n: usize) -> f32 {
     if bit == 0 { 1.0 } else { -1.0 }
 }
 
+// ANCHOR: frequency_symbol
 /// The frequency-domain values of one symbol: 48 data points and the pilots.
 pub fn frequency_symbol(points: &[Cf32], n: usize) -> [Cf32; N] {
     debug_assert_eq!(points.len(), 48);
@@ -48,13 +49,16 @@ pub fn frequency_symbol(points: &[Cf32], n: usize) -> [Cf32; N] {
     }
     x
 }
+// ANCHOR_END: frequency_symbol
 
+// ANCHOR: time_symbol
 /// The 80 samples of a symbol: the cyclic prefix followed by one transform period.
 pub fn time_symbol(frequency: &[Cf32; N]) -> [Cf32; SYMBOL] {
     let mut t = *frequency;
     fft::ifft(&mut t);
     std::array::from_fn(|i| t[(i + N - CP) % N])
 }
+// ANCHOR_END: time_symbol
 
 #[cfg(test)]
 mod tests {

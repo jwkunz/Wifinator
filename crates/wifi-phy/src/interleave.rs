@@ -1,5 +1,6 @@
 //! The block interleaver, one block per OFDM symbol (17.3.5.7).
 
+// ANCHOR: permutation
 /// For each coded bit `k` of a symbol, its position after interleaving (equations 17-15 to 17-17).
 pub fn permutation(n_cbps: usize) -> Vec<usize> {
     let s = (n_cbps / 48 / 2).max(1);
@@ -10,6 +11,7 @@ pub fn permutation(n_cbps: usize) -> Vec<usize> {
         })
         .collect()
 }
+// ANCHOR_END: permutation
 
 /// Interleaves whole symbols.
 ///

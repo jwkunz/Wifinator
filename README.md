@@ -4,6 +4,8 @@ An IEEE 802.11 implementation of our own for the AMD RFSoC 4x2, under the MIT li
 2.4 GHz access point (OFDM rates, WPA2 or open) that ordinary devices can join, with the radio logic in the FPGA and
 the access point itself written in Rust.
 
+**[Read the book](https://jwkunz.github.io/Wifinator/)**: the theory and practice behind the project, for students.
+
 **Status: under construction.** The Rust model of the radio's physical layer works in simulation; nothing runs on
 the board yet. See the [changelog](CHANGELOG.md).
 

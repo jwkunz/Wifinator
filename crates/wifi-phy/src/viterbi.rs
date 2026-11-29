@@ -7,6 +7,7 @@ use crate::conv;
 
 const STATES: usize = 64;
 
+// ANCHOR: decode
 /// Decodes `soft` (two values per data bit, A then B) from the zero state.
 ///
 /// With `terminated`, the encoder is known to end in the zero state (the tail bits were included); otherwise the
@@ -58,6 +59,7 @@ pub fn decode(soft: &[f32], terminated: bool) -> Vec<u8> {
     }
     bits
 }
+// ANCHOR_END: decode
 
 #[cfg(test)]
 mod tests {

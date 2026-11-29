@@ -101,6 +101,7 @@ impl Receiver {
         frames
     }
 
+    // ANCHOR: decode_at
     /// Decodes the frame whose short training field was detected.
     pub fn decode_at(&self, samples: &[Cf32], detection: &sync::Detection) -> Result<RxFrame, RxError> {
         let timing = sync::fine(samples, detection).ok_or(RxError::NoTraining)?;
@@ -136,6 +137,7 @@ impl Receiver {
             evm_db: demod.evm_db(),
         })
     }
+    // ANCHOR_END: decode_at
 }
 
 /// Decodes the deinterleaved soft bits of a DATA field into the PSDU, and returns the scrambler state with it.

@@ -34,6 +34,7 @@ pub fn transform(samples: &[Cf32], timing: &Timing, start: usize) -> Option<[Cf3
     Some(x)
 }
 
+// ANCHOR: estimate
 /// The least-squares estimate averaged over both long symbols. With `taps`, it is restricted to that many samples of
 /// impulse response when the data is consistent with a channel that short.
 pub fn estimate(samples: &[Cf32], timing: &Timing, backoff: usize, taps: Option<usize>) -> Option<Estimate> {
@@ -74,6 +75,7 @@ pub fn estimate(samples: &[Cf32], timing: &Timing, backoff: usize, taps: Option<
     let power = (start..start + 2 * N).map(|n| samples[n].norm_sqr()).sum::<f32>() / (2 * N) as f32;
     Some(Estimate { channel, noise, snr_db: 10.0 * (signal / noise).log10(), power, smoothed })
 }
+// ANCHOR_END: estimate
 
 /// The channel with an impulse response of at most `taps` samples that fits `raw` best on the used subcarriers.
 ///

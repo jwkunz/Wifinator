@@ -7,11 +7,14 @@ pub const G0: u8 = 0o133;
 /// Generator of output B.
 pub const G1: u8 = 0o171;
 
+// ANCHOR: outputs
 /// The two outputs (A, B) for a seven-bit window whose bit 6 is the current input.
 pub fn outputs(window: u8) -> (u8, u8) {
     (((window & G0).count_ones() & 1) as u8, ((window & G1).count_ones() & 1) as u8)
 }
+// ANCHOR_END: outputs
 
+// ANCHOR: encode
 /// Encodes from the zero state at rate 1/2: A then B for each input bit.
 pub fn encode(bits: &[u8]) -> Vec<u8> {
     let mut window = 0u8;
@@ -24,7 +27,9 @@ pub fn encode(bits: &[u8]) -> Vec<u8> {
     }
     out
 }
+// ANCHOR_END: encode
 
+// ANCHOR: pattern
 /// Which bits of a rate-1/2 stream are sent, as a repeating pattern (figure 17-9).
 pub fn pattern(rate: CodeRate) -> &'static [bool] {
     match rate {
@@ -35,6 +40,7 @@ pub fn pattern(rate: CodeRate) -> &'static [bool] {
         CodeRate::ThreeQuarters => &[true, true, true, false, false, true],
     }
 }
+// ANCHOR_END: pattern
 
 /// Removes the stolen bits.
 pub fn puncture(coded: &[u8], rate: CodeRate) -> Vec<u8> {
@@ -67,6 +73,7 @@ pub fn depuncture(soft: &[f32], rate: CodeRate) -> Vec<f32> {
 mod tests {
     use super::*;
 
+    // ANCHOR: free_distance
     /// A wrong generator would most likely lower the code's free distance, which is 10.
     #[test]
     fn free_distance_is_ten() {
@@ -98,6 +105,7 @@ mod tests {
         }
         assert_eq!(free, 10);
     }
+    // ANCHOR_END: free_distance
 
     #[test]
     fn depuncture_restores_positions() {

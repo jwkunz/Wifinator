@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Extract the Annex I (OFDM encoding example) test vectors from a local copy of IEEE Std 802.11-2016.
+"""Extract test vectors from a local copy of IEEE Std 802.11-2016: Annex I (the OFDM encoding example) and parts of
+Annex J (security).
 
 The tables are IEEE's text, so they are not stored in this repository. This writes them to `reference/vectors/`,
 which git ignores; the tests that need them are skipped when they are absent.
@@ -89,6 +90,88 @@ def coded_rows(lines):
     return values
 
 
+def hex_after(block, label, count):
+    """`count` octets written in hexadecimal after `label`, possibly over several lines."""
+    match = re.search(rf"{label}\s*((?:(?:0x)?[0-9a-fA-F]{{2}}(?:[-\s]*))+)", block)
+    if not match:
+        raise SystemExit(f"{label!r} not found")
+    digits = re.sub(r"0x|[-\s]", "", match.group(1))
+    if len(digits) < 2 * count:
+        raise SystemExit(f"{label!r}: only {len(digits) // 2} of {count} octets")
+    return digits[: 2 * count].lower()
+
+
+def between(text, start, end):
+    """The text of the body (not the table of contents) from the heading `start` to the heading `end`."""
+    for match in re.finditer(rf"^{start}[^\n.]*(?:\n|$)", text, flags=re.M):
+        stop = re.search(rf"^{end}", text[match.end() :], flags=re.M)
+        if stop:
+            return text[match.start() : match.end() + stop.start()]
+    raise SystemExit(f"section {start!r} not found")
+
+
+def security_vectors(text, out):
+    # Page furniture falls in the middle of vectors.
+    noise = re.compile(r"Copyright ©|IEEE Std 802\.11-2016|IEEE Standard for Information|Part 11: Wireless|^\s*\d{4}\s*$")
+    text = "\n".join(l for l in text.splitlines() if l.strip() and not noise.search(l))
+
+    # J.3.2, PRF: key, prefix, data and 64 octets of output per case.
+    prf = between(text, r"J\.3\.2 PRF test vectors", r"J\.4 ")
+    lines = []
+    for case in re.split(r"Test case \d", prf)[1:]:
+
+        def field(name, case=case):
+            value = re.search(rf"^{name}\s+(.*)$", case, flags=re.M).group(1).strip()
+            if value.startswith("0x") and "repeated" in value:
+                byte, times = re.match(r"0x([0-9a-f]{2}) repeated (\d+)", value).groups()
+                return byte * int(times)
+            if value.startswith("0x"):
+                return value[2:]
+            return value.strip('“”"').encode().hex()
+
+        output = "".join(re.findall(r"0x([0-9a-f]{32})", case.split("PRF-512")[1]))
+        lines.append(f"{field('Key')} {field('Prefix')} {field('Data')} {output[:128]}")
+    (out / "prf.txt").write_text("\n".join(lines) + "\n")
+
+    # J.4.2, pass-phrase to PSK.
+    psk = between(text, r"J\.4\.2 Test vectors", r"J\.5 ")
+    lines = []
+    for case in re.split(r"Test case \d", psk)[1:]:
+        phrase = re.search(r"passPhrase = [“\"](.*?)[”\"]", case).group(1)
+        ssid = "".join(re.findall(r"‘(.)’", case.split("ssid =")[1].split("PSK =")[0]))
+        key = re.sub(r"\s", "", case.split("PSK =")[1])[:64]
+        lines.append(f"{phrase} {ssid} {key}")
+    (out / "psk.txt").write_text("\n".join(lines) + "\n")
+
+    # J.6.4, one CCMP-128 MPDU: the key, the plaintext frame's parts and the encrypted frame with its FCS.
+    ccmp = between(text, r"J\.6\.4 CCMP test vectors", r"=+ CCMP 256")
+    encrypted = ccmp.split("Encrypted MPDU with FCS")[1]
+    vector = {
+        "tk": hex_after(ccmp, r"TK =", 16),
+        "pn": re.search(r"PN = \d+\s*\(0x([0-9A-Fa-f]+)\)", ccmp).group(1).lower(),
+        "header": hex_after(ccmp, r"(?<!Muted )802\.11 Header =", 24),
+        "plaintext": hex_after(ccmp, r"Plaintext Data =", 20),
+        "encrypted": re.sub(r"\s", "", re.match(r"[^\n]*((?:\s*(?:[0-9a-f]{2}[ \t]*)+)+)", encrypted).group(1)),
+    }
+    (out / "ccmp.txt").write_text("".join(f"{k} {v}\n" for k, v in vector.items()))
+
+    # J.7, pairwise key derivation: the inputs and the temporal key.
+    j7 = between(text, r"J\.7\.1 General", r"J\.8 ")
+    inputs = j7.split("J.7.2")[0]
+    vector = {
+        "pmk": hex_after(inputs, r"\n\s*PMK\s", 32),
+        "aa": hex_after(inputs, r"\n\s*AA\s", 6),
+        "spa": hex_after(inputs, r"\n\s*SPA\s", 6),
+        "snonce": hex_after(inputs, r"\n\s*SNonce\s", 32),
+        "anonce": hex_after(inputs, r"\n\s*ANonce\s", 32),
+    }
+    tkip = j7.split("J.7.3")[1]
+    vector["kck"] = hex_after(tkip, r"\n\s*KCK\s", 16)
+    vector["kek"] = hex_after(tkip, r"\n\s*KEK\s", 16)
+    vector["tk"] = hex_after(j7.split("J.7.2")[1], r"\n\s*TK\s", 16)
+    (out / "ptk.txt").write_text("".join(f"{k} {v}\n" for k, v in vector.items()))
+
+
 def dense(name, values, first, count):
     wanted = range(first, first + count)
     missing = [i for i in wanted if i not in values]
@@ -145,6 +228,7 @@ def main():
         packet.update(complex_rows(table(f"I-{number}")))
     samples = dense("I-22..I-30", packet, 0, 881)
     (out / "packet.txt").write_text("".join(f"{r} {i}\n" for r, i in samples))
+    security_vectors(text, out)
     print(f"wrote the vectors to {out}")
 
 

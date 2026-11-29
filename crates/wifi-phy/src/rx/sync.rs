@@ -37,6 +37,7 @@ pub struct Detection {
     pub coarse_cfo: f32,
 }
 
+// ANCHOR: detect
 /// The first detection at or after `from`: the signal repeats itself with period 16.
 pub fn detect(samples: &[Cf32], from: usize, config: &DetectConfig) -> Option<Detection> {
     let w = config.window;
@@ -83,6 +84,7 @@ pub fn detect(samples: &[Cf32], from: usize, config: &DetectConfig) -> Option<De
     }
     None
 }
+// ANCHOR_END: detect
 
 /// Sample timing and frequency offset of a frame.
 #[derive(Clone, Copy, Debug)]
@@ -102,6 +104,7 @@ impl Timing {
     }
 }
 
+// ANCHOR: fine
 /// Locates the long training symbols after a detection by correlating with the known symbol.
 pub fn fine(samples: &[Cf32], detection: &Detection) -> Option<Timing> {
     // Where the first long symbol can be, relative to the detection, and some room before it for the earliest path.
@@ -150,3 +153,4 @@ pub fn fine(samples: &[Cf32], detection: &Detection) -> Option<Timing> {
     }
     Some(Timing { long_start, cfo: detection.coarse_cfo + sum.arg() / N as f32 })
 }
+// ANCHOR_END: fine

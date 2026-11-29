@@ -50,6 +50,7 @@ impl Modulation {
         Cf32::new(i, q).scale(self.scale())
     }
 
+    // ANCHOR: soft_demap
     /// Appends one soft value per bit for an equalised point (positive means one), each multiplied by `weight`.
     ///
     /// These are the usual piecewise-linear approximations for Gray mappings, in units of half the point spacing.
@@ -74,6 +75,7 @@ impl Modulation {
             axis(point.im);
         }
     }
+    // ANCHOR_END: soft_demap
 }
 
 #[cfg(test)]

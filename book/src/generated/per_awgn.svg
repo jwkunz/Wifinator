@@ -1,0 +1,133 @@
+<svg class="per-chart" viewBox="0 0 720 440" role="img" aria-label="Packet error ratio against signal to noise ratio for the eight rates">
+<rect class="surface" width="720" height="440" rx="6"/>
+<line class="grid" x1="64.0" y1="56" x2="64.0" y2="388"/>
+<text class="tick" x="64.0" y="406" text-anchor="middle">0</text>
+<line class="grid" x1="122.2" y1="56" x2="122.2" y2="388"/>
+<text class="tick" x="122.2" y="406" text-anchor="middle">2</text>
+<line class="grid" x1="180.4" y1="56" x2="180.4" y2="388"/>
+<text class="tick" x="180.4" y="406" text-anchor="middle">4</text>
+<line class="grid" x1="238.5" y1="56" x2="238.5" y2="388"/>
+<text class="tick" x="238.5" y="406" text-anchor="middle">6</text>
+<line class="grid" x1="296.7" y1="56" x2="296.7" y2="388"/>
+<text class="tick" x="296.7" y="406" text-anchor="middle">8</text>
+<line class="grid" x1="354.9" y1="56" x2="354.9" y2="388"/>
+<text class="tick" x="354.9" y="406" text-anchor="middle">10</text>
+<line class="grid" x1="413.1" y1="56" x2="413.1" y2="388"/>
+<text class="tick" x="413.1" y="406" text-anchor="middle">12</text>
+<line class="grid" x1="471.3" y1="56" x2="471.3" y2="388"/>
+<text class="tick" x="471.3" y="406" text-anchor="middle">14</text>
+<line class="grid" x1="529.5" y1="56" x2="529.5" y2="388"/>
+<text class="tick" x="529.5" y="406" text-anchor="middle">16</text>
+<line class="grid" x1="587.6" y1="56" x2="587.6" y2="388"/>
+<text class="tick" x="587.6" y="406" text-anchor="middle">18</text>
+<line class="grid" x1="645.8" y1="56" x2="645.8" y2="388"/>
+<text class="tick" x="645.8" y="406" text-anchor="middle">20</text>
+<line class="grid" x1="704.0" y1="56" x2="704.0" y2="388"/>
+<text class="tick" x="704.0" y="406" text-anchor="middle">22</text>
+<line class="grid" x1="64" y1="56.0" x2="704" y2="56.0"/>
+<text class="tick" x="56" y="60.0" text-anchor="end">100 %</text>
+<line class="grid" x1="64" y1="142.8" x2="704" y2="142.8"/>
+<text class="tick" x="56" y="146.8" text-anchor="end">30 %</text>
+<line class="criterion" x1="64" y1="222.0" x2="704" y2="222.0"/>
+<text class="tick" x="56" y="226.0" text-anchor="end">10 %</text>
+<line class="grid" x1="64" y1="308.8" x2="704" y2="308.8"/>
+<text class="tick" x="56" y="312.8" text-anchor="end">3 %</text>
+<line class="grid" x1="64" y1="388.0" x2="704" y2="388.0"/>
+<text class="tick" x="56" y="392.0" text-anchor="end">1 %</text>
+<text class="title" x="384" y="428" text-anchor="middle">Signal to noise ratio in 20 MHz (dB)</text>
+<text class="title" x="12" y="22">Packet error ratio, 1000-octet frames</text>
+<line class="s1" x1="64" y1="40" x2="86" y2="40"/>
+<text class="tick" x="92" y="44">BPSK</text>
+<line class="s2" x1="160" y1="40" x2="182" y2="40"/>
+<text class="tick" x="188" y="44">QPSK</text>
+<line class="s3" x1="256" y1="40" x2="278" y2="40"/>
+<text class="tick" x="284" y="44">16-QAM</text>
+<line class="s4" x1="352" y1="40" x2="374" y2="40"/>
+<text class="tick" x="380" y="44">64-QAM</text>
+<line class="key" x1="472" y1="40" x2="498" y2="40"/>
+<text class="tick" x="504" y="44">rate 1/2</text>
+<line class="key" x1="572" y1="40" x2="598" y2="40" stroke-dasharray="2 4"/>
+<text class="tick" x="604" y="44">2/3</text>
+<line class="key" x1="642" y1="40" x2="668" y2="40" stroke-dasharray="8 5"/>
+<text class="tick" x="674" y="44">3/4</text>
+<polyline class="s1" points="64.0,65.2 78.5,85.4 93.1,119.4 107.6,168.5 122.2,236.3 136.7,284.5 151.3,332.8 165.8,363.7"/>
+<g class="point"><title>6 Mb/s (BPSK): 0 dB, 88.1 % lost</title><circle class="hit" cx="64.0" cy="65.2" r="7"/><circle class="s1 dot" cx="64.0" cy="65.2" r="2.5"/></g>
+<g class="point"><title>6 Mb/s (BPSK): 0.5 dB, 66.5 % lost</title><circle class="hit" cx="78.5" cy="85.4" r="7"/><circle class="s1 dot" cx="78.5" cy="85.4" r="2.5"/></g>
+<g class="point"><title>6 Mb/s (BPSK): 1 dB, 41.5 % lost</title><circle class="hit" cx="93.1" cy="119.4" r="7"/><circle class="s1 dot" cx="93.1" cy="119.4" r="2.5"/></g>
+<g class="point"><title>6 Mb/s (BPSK): 1.5 dB, 21.0 % lost</title><circle class="hit" cx="107.6" cy="168.5" r="7"/><circle class="s1 dot" cx="107.6" cy="168.5" r="2.5"/></g>
+<g class="point"><title>6 Mb/s (BPSK): 2 dB, 8.2 % lost</title><circle class="hit" cx="122.2" cy="236.3" r="7"/><circle class="s1 dot" cx="122.2" cy="236.3" r="2.5"/></g>
+<g class="point"><title>6 Mb/s (BPSK): 2.5 dB, 4.2 % lost</title><circle class="hit" cx="136.7" cy="284.5" r="7"/><circle class="s1 dot" cx="136.7" cy="284.5" r="2.5"/></g>
+<g class="point"><title>6 Mb/s (BPSK): 3 dB, 2.2 % lost</title><circle class="hit" cx="151.3" cy="332.8" r="7"/><circle class="s1 dot" cx="151.3" cy="332.8" r="2.5"/></g>
+<g class="point"><title>6 Mb/s (BPSK): 3.5 dB, 1.4 % lost</title><circle class="hit" cx="165.8" cy="363.7" r="7"/><circle class="s1 dot" cx="165.8" cy="363.7" r="2.5"/></g>
+<text class="label" x="170.8" y="367.7">6</text>
+<polyline class="s1" points="93.1,56.0 107.6,57.6 122.2,81.7 136.7,137.6 151.3,208.6 165.8,286.3 180.4,338.0" stroke-dasharray="8 5"/>
+<g class="point"><title>9 Mb/s (BPSK): 1 dB, 100.0 % lost</title><circle class="hit" cx="93.1" cy="56.0" r="7"/><circle class="s1 dot" cx="93.1" cy="56.0" r="2.5"/></g>
+<g class="point"><title>9 Mb/s (BPSK): 1.5 dB, 97.8 % lost</title><circle class="hit" cx="107.6" cy="57.6" r="7"/><circle class="s1 dot" cx="107.6" cy="57.6" r="2.5"/></g>
+<g class="point"><title>9 Mb/s (BPSK): 2 dB, 70.1 % lost</title><circle class="hit" cx="122.2" cy="81.7" r="7"/><circle class="s1 dot" cx="122.2" cy="81.7" r="2.5"/></g>
+<g class="point"><title>9 Mb/s (BPSK): 2.5 dB, 32.2 % lost</title><circle class="hit" cx="136.7" cy="137.6" r="7"/><circle class="s1 dot" cx="136.7" cy="137.6" r="2.5"/></g>
+<g class="point"><title>9 Mb/s (BPSK): 3 dB, 12.1 % lost</title><circle class="hit" cx="151.3" cy="208.6" r="7"/><circle class="s1 dot" cx="151.3" cy="208.6" r="2.5"/></g>
+<g class="point"><title>9 Mb/s (BPSK): 3.5 dB, 4.1 % lost</title><circle class="hit" cx="165.8" cy="286.3" r="7"/><circle class="s1 dot" cx="165.8" cy="286.3" r="2.5"/></g>
+<g class="point"><title>9 Mb/s (BPSK): 4 dB, 2.0 % lost</title><circle class="hit" cx="180.4" cy="338.0" r="7"/><circle class="s1 dot" cx="180.4" cy="338.0" r="2.5"/></g>
+<text class="label" x="185.4" y="342.0">9</text>
+<polyline class="s2" points="107.6,56.0 122.2,56.1 136.7,60.8 151.3,81.1 165.8,122.1 180.4,174.6 194.9,238.1 209.5,287.2 224.0,366.4"/>
+<g class="point"><title>12 Mb/s (QPSK): 1.5 dB, 100.0 % lost</title><circle class="hit" cx="107.6" cy="56.0" r="7"/><circle class="s2 dot" cx="107.6" cy="56.0" r="2.5"/></g>
+<g class="point"><title>12 Mb/s (QPSK): 2 dB, 99.8 % lost</title><circle class="hit" cx="122.2" cy="56.1" r="7"/><circle class="s2 dot" cx="122.2" cy="56.1" r="2.5"/></g>
+<g class="point"><title>12 Mb/s (QPSK): 2.5 dB, 93.6 % lost</title><circle class="hit" cx="136.7" cy="60.8" r="7"/><circle class="s2 dot" cx="136.7" cy="60.8" r="2.5"/></g>
+<g class="point"><title>12 Mb/s (QPSK): 3 dB, 70.6 % lost</title><circle class="hit" cx="151.3" cy="81.1" r="7"/><circle class="s2 dot" cx="151.3" cy="81.1" r="2.5"/></g>
+<g class="point"><title>12 Mb/s (QPSK): 3.5 dB, 40.0 % lost</title><circle class="hit" cx="165.8" cy="122.1" r="7"/><circle class="s2 dot" cx="165.8" cy="122.1" r="2.5"/></g>
+<g class="point"><title>12 Mb/s (QPSK): 4 dB, 19.3 % lost</title><circle class="hit" cx="180.4" cy="174.6" r="7"/><circle class="s2 dot" cx="180.4" cy="174.6" r="2.5"/></g>
+<g class="point"><title>12 Mb/s (QPSK): 4.5 dB, 8.0 % lost</title><circle class="hit" cx="194.9" cy="238.1" r="7"/><circle class="s2 dot" cx="194.9" cy="238.1" r="2.5"/></g>
+<g class="point"><title>12 Mb/s (QPSK): 5 dB, 4.1 % lost</title><circle class="hit" cx="209.5" cy="287.2" r="7"/><circle class="s2 dot" cx="209.5" cy="287.2" r="2.5"/></g>
+<g class="point"><title>12 Mb/s (QPSK): 5.5 dB, 1.4 % lost</title><circle class="hit" cx="224.0" cy="366.4" r="7"/><circle class="s2 dot" cx="224.0" cy="366.4" r="2.5"/></g>
+<text class="label" x="229.0" y="370.4">12</text>
+<polyline class="s2" points="180.4,56.0 194.9,56.3 209.5,63.2 224.0,89.7 238.5,139.6 253.1,206.2 267.6,274.9 282.2,338.0" stroke-dasharray="8 5"/>
+<g class="point"><title>18 Mb/s (QPSK): 4 dB, 100.0 % lost</title><circle class="hit" cx="180.4" cy="56.0" r="7"/><circle class="s2 dot" cx="180.4" cy="56.0" r="2.5"/></g>
+<g class="point"><title>18 Mb/s (QPSK): 4.5 dB, 99.7 % lost</title><circle class="hit" cx="194.9" cy="56.3" r="7"/><circle class="s2 dot" cx="194.9" cy="56.3" r="2.5"/></g>
+<g class="point"><title>18 Mb/s (QPSK): 5 dB, 90.6 % lost</title><circle class="hit" cx="209.5" cy="63.2" r="7"/><circle class="s2 dot" cx="209.5" cy="63.2" r="2.5"/></g>
+<g class="point"><title>18 Mb/s (QPSK): 5.5 dB, 62.7 % lost</title><circle class="hit" cx="224.0" cy="89.7" r="7"/><circle class="s2 dot" cx="224.0" cy="89.7" r="2.5"/></g>
+<g class="point"><title>18 Mb/s (QPSK): 6 dB, 31.3 % lost</title><circle class="hit" cx="238.5" cy="139.6" r="7"/><circle class="s2 dot" cx="238.5" cy="139.6" r="2.5"/></g>
+<g class="point"><title>18 Mb/s (QPSK): 6.5 dB, 12.4 % lost</title><circle class="hit" cx="253.1" cy="206.2" r="7"/><circle class="s2 dot" cx="253.1" cy="206.2" r="2.5"/></g>
+<g class="point"><title>18 Mb/s (QPSK): 7 dB, 4.8 % lost</title><circle class="hit" cx="267.6" cy="274.9" r="7"/><circle class="s2 dot" cx="267.6" cy="274.9" r="2.5"/></g>
+<g class="point"><title>18 Mb/s (QPSK): 7.5 dB, 2.0 % lost</title><circle class="hit" cx="282.2" cy="338.0" r="7"/><circle class="s2 dot" cx="282.2" cy="338.0" r="2.5"/></g>
+<text class="label" x="287.2" y="342.0">18</text>
+<polyline class="s3" points="267.6,56.1 282.2,58.9 296.7,76.7 311.3,116.8 325.8,176.1 340.4,236.7 354.9,316.4"/>
+<g class="point"><title>24 Mb/s (16-QAM): 7 dB, 99.9 % lost</title><circle class="hit" cx="267.6" cy="56.1" r="7"/><circle class="s3 dot" cx="267.6" cy="56.1" r="2.5"/></g>
+<g class="point"><title>24 Mb/s (16-QAM): 7.5 dB, 96.1 % lost</title><circle class="hit" cx="282.2" cy="58.9" r="7"/><circle class="s3 dot" cx="282.2" cy="58.9" r="2.5"/></g>
+<g class="point"><title>24 Mb/s (16-QAM): 8 dB, 75.0 % lost</title><circle class="hit" cx="296.7" cy="76.7" r="7"/><circle class="s3 dot" cx="296.7" cy="76.7" r="2.5"/></g>
+<g class="point"><title>24 Mb/s (16-QAM): 8.5 dB, 43.0 % lost</title><circle class="hit" cx="311.3" cy="116.8" r="7"/><circle class="s3 dot" cx="311.3" cy="116.8" r="2.5"/></g>
+<g class="point"><title>24 Mb/s (16-QAM): 9 dB, 18.9 % lost</title><circle class="hit" cx="325.8" cy="176.1" r="7"/><circle class="s3 dot" cx="325.8" cy="176.1" r="2.5"/></g>
+<g class="point"><title>24 Mb/s (16-QAM): 9.5 dB, 8.2 % lost</title><circle class="hit" cx="340.4" cy="236.7" r="7"/><circle class="s3 dot" cx="340.4" cy="236.7" r="2.5"/></g>
+<g class="point"><title>24 Mb/s (16-QAM): 10 dB, 2.7 % lost</title><circle class="hit" cx="354.9" cy="316.4" r="7"/><circle class="s3 dot" cx="354.9" cy="316.4" r="2.5"/></g>
+<text class="label" x="359.9" y="320.4">24</text>
+<polyline class="s3" points="354.9,56.0 369.5,56.2 384.0,61.8 398.5,87.4 413.1,132.7 427.6,193.7 442.2,259.4 456.7,345.6" stroke-dasharray="8 5"/>
+<g class="point"><title>36 Mb/s (16-QAM): 10 dB, 100.0 % lost</title><circle class="hit" cx="354.9" cy="56.0" r="7"/><circle class="s3 dot" cx="354.9" cy="56.0" r="2.5"/></g>
+<g class="point"><title>36 Mb/s (16-QAM): 10.5 dB, 99.8 % lost</title><circle class="hit" cx="369.5" cy="56.2" r="7"/><circle class="s3 dot" cx="369.5" cy="56.2" r="2.5"/></g>
+<g class="point"><title>36 Mb/s (16-QAM): 11 dB, 92.2 % lost</title><circle class="hit" cx="384.0" cy="61.8" r="7"/><circle class="s3 dot" cx="384.0" cy="61.8" r="2.5"/></g>
+<g class="point"><title>36 Mb/s (16-QAM): 11.5 dB, 64.7 % lost</title><circle class="hit" cx="398.5" cy="87.4" r="7"/><circle class="s3 dot" cx="398.5" cy="87.4" r="2.5"/></g>
+<g class="point"><title>36 Mb/s (16-QAM): 12 dB, 34.5 % lost</title><circle class="hit" cx="413.1" cy="132.7" r="7"/><circle class="s3 dot" cx="413.1" cy="132.7" r="2.5"/></g>
+<g class="point"><title>36 Mb/s (16-QAM): 12.5 dB, 14.8 % lost</title><circle class="hit" cx="427.6" cy="193.7" r="7"/><circle class="s3 dot" cx="427.6" cy="193.7" r="2.5"/></g>
+<g class="point"><title>36 Mb/s (16-QAM): 13 dB, 6.0 % lost</title><circle class="hit" cx="442.2" cy="259.4" r="7"/><circle class="s3 dot" cx="442.2" cy="259.4" r="2.5"/></g>
+<g class="point"><title>36 Mb/s (16-QAM): 13.5 dB, 1.8 % lost</title><circle class="hit" cx="456.7" cy="345.6" r="7"/><circle class="s3 dot" cx="456.7" cy="345.6" r="2.5"/></g>
+<text class="label" x="461.7" y="349.6">36</text>
+<polyline class="s4" points="471.3,56.0 485.8,57.6 500.4,65.5 514.9,88.4 529.5,131.5 544.0,182.5 558.5,239.9 573.1,310.0" stroke-dasharray="2 4"/>
+<g class="point"><title>48 Mb/s (64-QAM): 14 dB, 99.9 % lost</title><circle class="hit" cx="471.3" cy="56.0" r="7"/><circle class="s4 dot" cx="471.3" cy="56.0" r="2.5"/></g>
+<g class="point"><title>48 Mb/s (64-QAM): 14.5 dB, 97.8 % lost</title><circle class="hit" cx="485.8" cy="57.6" r="7"/><circle class="s4 dot" cx="485.8" cy="57.6" r="2.5"/></g>
+<g class="point"><title>48 Mb/s (64-QAM): 15 dB, 87.6 % lost</title><circle class="hit" cx="500.4" cy="65.5" r="7"/><circle class="s4 dot" cx="500.4" cy="65.5" r="2.5"/></g>
+<g class="point"><title>48 Mb/s (64-QAM): 15.5 dB, 63.8 % lost</title><circle class="hit" cx="514.9" cy="88.4" r="7"/><circle class="s4 dot" cx="514.9" cy="88.4" r="2.5"/></g>
+<g class="point"><title>48 Mb/s (64-QAM): 16 dB, 35.1 % lost</title><circle class="hit" cx="529.5" cy="131.5" r="7"/><circle class="s4 dot" cx="529.5" cy="131.5" r="2.5"/></g>
+<g class="point"><title>48 Mb/s (64-QAM): 16.5 dB, 17.3 % lost</title><circle class="hit" cx="544.0" cy="182.5" r="7"/><circle class="s4 dot" cx="544.0" cy="182.5" r="2.5"/></g>
+<g class="point"><title>48 Mb/s (64-QAM): 17 dB, 7.8 % lost</title><circle class="hit" cx="558.5" cy="239.9" r="7"/><circle class="s4 dot" cx="558.5" cy="239.9" r="2.5"/></g>
+<g class="point"><title>48 Mb/s (64-QAM): 17.5 dB, 3.0 % lost</title><circle class="hit" cx="573.1" cy="310.0" r="7"/><circle class="s4 dot" cx="573.1" cy="310.0" r="2.5"/></g>
+<text class="label" x="578.1" y="314.0">48</text>
+<polyline class="s4" points="514.9,56.1 529.5,57.4 544.0,66.0 558.5,91.1 573.1,132.2 587.6,189.3 602.2,247.7 616.7,313.8 631.3,374.9" stroke-dasharray="8 5"/>
+<g class="point"><title>54 Mb/s (64-QAM): 15.5 dB, 99.9 % lost</title><circle class="hit" cx="514.9" cy="56.1" r="7"/><circle class="s4 dot" cx="514.9" cy="56.1" r="2.5"/></g>
+<g class="point"><title>54 Mb/s (64-QAM): 16 dB, 98.1 % lost</title><circle class="hit" cx="529.5" cy="57.4" r="7"/><circle class="s4 dot" cx="529.5" cy="57.4" r="2.5"/></g>
+<g class="point"><title>54 Mb/s (64-QAM): 16.5 dB, 87.0 % lost</title><circle class="hit" cx="544.0" cy="66.0" r="7"/><circle class="s4 dot" cx="544.0" cy="66.0" r="2.5"/></g>
+<g class="point"><title>54 Mb/s (64-QAM): 17 dB, 61.4 % lost</title><circle class="hit" cx="558.5" cy="91.1" r="7"/><circle class="s4 dot" cx="558.5" cy="91.1" r="2.5"/></g>
+<g class="point"><title>54 Mb/s (64-QAM): 17.5 dB, 34.8 % lost</title><circle class="hit" cx="573.1" cy="132.2" r="7"/><circle class="s4 dot" cx="573.1" cy="132.2" r="2.5"/></g>
+<g class="point"><title>54 Mb/s (64-QAM): 18 dB, 15.8 % lost</title><circle class="hit" cx="587.6" cy="189.3" r="7"/><circle class="s4 dot" cx="587.6" cy="189.3" r="2.5"/></g>
+<g class="point"><title>54 Mb/s (64-QAM): 18.5 dB, 7.0 % lost</title><circle class="hit" cx="602.2" cy="247.7" r="7"/><circle class="s4 dot" cx="602.2" cy="247.7" r="2.5"/></g>
+<g class="point"><title>54 Mb/s (64-QAM): 19 dB, 2.8 % lost</title><circle class="hit" cx="616.7" cy="313.8" r="7"/><circle class="s4 dot" cx="616.7" cy="313.8" r="2.5"/></g>
+<g class="point"><title>54 Mb/s (64-QAM): 19.5 dB, 1.2 % lost</title><circle class="hit" cx="631.3" cy="374.9" r="7"/><circle class="s4 dot" cx="631.3" cy="374.9" r="2.5"/></g>
+<text class="label" x="636.3" y="378.9">54</text>
+</svg>

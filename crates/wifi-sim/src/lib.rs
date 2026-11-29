@@ -106,6 +106,7 @@ impl Default for Channel {
 }
 
 impl Channel {
+    // ANCHOR: apply
     /// Passes one frame through the channel.
     pub fn apply(&self, frame: &[Cf32], rng: &mut Rng) -> Vec<Cf32> {
         let signal_power = power(frame);
@@ -130,4 +131,5 @@ impl Channel {
         }
         out
     }
+    // ANCHOR_END: apply
 }

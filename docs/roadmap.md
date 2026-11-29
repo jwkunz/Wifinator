@@ -1,6 +1,6 @@
 # Roadmap
 
-M0 and M1 need no board and can run side by side. Versions follow features; **1.0.0 is working Wi-Fi** (M6 or M7).
+M0 and M1 need no board and can run side by side. Versions follow features; **1.0.0 is working Wi-Fi** (M6 or M7), with the book complete.
 
 | | Milestone | Done when |
 |---|---|---|

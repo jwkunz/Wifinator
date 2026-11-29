@@ -107,6 +107,7 @@ fn a_stream_of_frames_at_different_levels() {
     assert!(good.iter().zip(&sent).all(|(a, b)| **a == *b));
 }
 
+// ANCHOR: nonsense
 #[test]
 fn noise_and_nonsense_produce_no_frames() {
     let mut rng = Rng::new(99);
@@ -127,6 +128,7 @@ fn noise_and_nonsense_produce_no_frames() {
         receiver.receive(&noise[..length]);
     }
 }
+// ANCHOR_END: nonsense
 
 #[test]
 fn a_frame_cut_off_anywhere_is_harmless() {

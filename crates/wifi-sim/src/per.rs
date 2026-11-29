@@ -20,6 +20,7 @@ impl Trial {
         Self { rate, length, channel, random_cfo_hz: 0.0, receiver: Receiver::default() }
     }
 
+    // ANCHOR: frame
     /// Whether frame number `n` of the series with this seed arrives intact.
     pub fn frame(&self, seed: u64, n: u64) -> bool {
         let mut rng = Rng::new(seed ^ n.wrapping_mul(0xa076_1d64_78bd_642f));
@@ -32,6 +33,7 @@ impl Trial {
         let received = channel.apply(&samples, &mut rng);
         self.receiver.receive(&received).iter().any(|f| f.fcs_ok && f.psdu == psdu)
     }
+    // ANCHOR_END: frame
 
     /// How many of `frames` are lost, using all processor cores.
     pub fn losses(&self, frames: u64, seed: u64) -> u64 {

@@ -2,9 +2,19 @@
 //!
 //!     cargo run --release -p wifi-sim --bin per -- [options]
 //!
-//! Options (defaults in brackets): --frames N [500], --length OCTETS [1000], --cfo HZ [100000, uniform plus or
-//! minus], --ppm PPM [20], --delay-spread NS [none], --from DB [0], --to DB [30], --step DB [1], --rate MBPS [all],
-//! --taps N or "raw" [16].
+//! Options, with defaults:
+//!
+//! ```text
+//! --frames N           frames per point (500)
+//! --length OCTETS      PSDU length (1000)
+//! --cfo HZ             carrier offsets drawn uniformly within plus or minus this (100000)
+//! --ppm PPM            sample clock offset (20)
+//! --delay-spread NS    reflections with this delay spread (none)
+//! --from DB --to DB    range of signal to noise ratios (0 to 30)
+//! --step DB            (1)
+//! --rate MBPS          one rate only (all)
+//! --taps N|raw         length limit of the channel estimate (16)
+//! ```
 
 use wifi_phy::{Rate, Receiver};
 use wifi_sim::Channel;

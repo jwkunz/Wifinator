@@ -1,0 +1,16 @@
+[book]
+title = "Wifinator: building an 802.11 radio"
+description = "The theory and practice of an open IEEE 802.11 implementation in Rust and Verilog"
+language = "en"
+src = "book/src"
+
+[build]
+build-dir = "target/book"
+create-missing = false
+
+[output.html]
+mathjax-support = true
+additional-css = ["book/theme/wifinator.css"]
+git-repository-url = "https://github.com/jwkunz/Wifinator"
+edit-url-template = "https://github.com/jwkunz/Wifinator/edit/main/{path}"
+site-url = "/Wifinator/"

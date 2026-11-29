@@ -7,6 +7,7 @@ use crate::fft::N;
 use crate::mapping::Modulation;
 use crate::ofdm::{self, CP, PILOT_VALUES, PILOTS, SYMBOL};
 
+// ANCHOR: tracker
 /// A second-order tracker of a quantity that changes steadily: it follows both the value and its change per symbol.
 /// The gains start high, to acquire quickly, and fall to the given floors.
 #[derive(Clone, Copy, Debug)]
@@ -39,6 +40,7 @@ impl Tracker {
         }
     }
 }
+// ANCHOR_END: tracker
 
 /// Demodulates the symbols of one frame in order, starting with SIGNAL.
 #[derive(Clone, Debug)]
@@ -87,6 +89,7 @@ impl Demodulator {
         10.0 * (self.error / self.points.max(1) as f32).max(1e-12).log10()
     }
 
+    // ANCHOR: symbol
     /// The 48 x N_BPSC soft bits of the next symbol, still interleaved. `None` if the samples end first.
     pub fn symbol(&mut self, samples: &[Cf32], modulation: Modulation) -> Option<Vec<f32>> {
         let y = channel::transform(samples, &self.timing, self.next + CP - self.backoff)?;
@@ -151,4 +154,5 @@ impl Demodulator {
         }
         Some(soft)
     }
+    // ANCHOR_END: symbol
 }

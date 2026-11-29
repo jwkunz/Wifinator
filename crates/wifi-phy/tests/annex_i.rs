@@ -94,6 +94,7 @@ fn data_field() {
     assert_bits(&interleaved[..RATE.n_cbps()], &first, "table I-19");
 }
 
+// ANCHOR: samples
 #[test]
 fn every_transmitted_sample() {
     let (Some(psdu), Some(want)) = (psdu(), packet()) else { return };
@@ -108,6 +109,7 @@ fn every_transmitted_sample() {
         .fold((0.0f32, 0), |a, b| if b.0 > a.0 { b } else { a });
     assert!(worst.0 <= 0.00101, "tables I-22 to I-30: sample {} is off by {}", worst.1, worst.0);
 }
+// ANCHOR_END: samples
 
 #[test]
 fn receives_the_standards_samples() {

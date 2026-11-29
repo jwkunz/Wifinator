@@ -14,12 +14,14 @@ impl Scrambler {
         Self { state: state & 0x7f }
     }
 
+    // ANCHOR: next_bit
     /// The next bit of the scrambling sequence.
     pub fn next_bit(&mut self) -> u8 {
         let bit = ((self.state >> 6) ^ (self.state >> 3)) & 1;
         self.state = ((self.state << 1) | bit) & 0x7f;
         bit
     }
+    // ANCHOR_END: next_bit
 
     /// Scrambles (or descrambles) bits in place.
     pub fn apply(&mut self, bits: &mut [u8]) {
@@ -28,6 +30,7 @@ impl Scrambler {
         }
     }
 
+    // ANCHOR: recover
     /// The scrambler as it is after the first seven bits of a received DATA field. Those bits were sent as zeros
     /// (17.3.5.2), so they are the first seven bits of the sequence, which are also its state. `None` if they are
     /// all zero, which no scrambler produces.
@@ -35,6 +38,7 @@ impl Scrambler {
         let state = first.iter().fold(0u8, |acc, b| (acc << 1) | (b & 1));
         (state != 0).then_some(Self { state })
     }
+    // ANCHOR_END: recover
 }
 
 #[cfg(test)]

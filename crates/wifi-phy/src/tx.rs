@@ -44,6 +44,7 @@ pub fn code_and_interleave(data: &[u8], code_rate: CodeRate, n_cbps: usize) -> V
     interleave::interleave(&conv::puncture(&conv::encode(data), code_rate), n_cbps)
 }
 
+// ANCHOR: symbols
 /// The frequency-domain symbols of a PPDU after the preamble: SIGNAL first, then DATA.
 pub fn symbols(psdu: &[u8], rate: Rate, scrambler_seed: u8) -> Vec<[Cf32; 64]> {
     let signal_bits = code_and_interleave(&signal::encode(rate, psdu.len()), CodeRate::Half, 48);
@@ -60,6 +61,7 @@ pub fn symbols(psdu: &[u8], rate: Rate, scrambler_seed: u8) -> Vec<[Cf32; 64]> {
     }
     out
 }
+// ANCHOR_END: symbols
 
 /// Appends a section whose first sample coincides with the sample after the last one appended so far.
 fn append_section(out: &mut Vec<Cf32>, section: &[Cf32], after: Cf32, window: bool) {
@@ -76,6 +78,7 @@ fn append_section(out: &mut Vec<Cf32>, section: &[Cf32], after: Cf32, window: bo
     out.push(after.scale(0.5));
 }
 
+// ANCHOR: transmit
 /// The samples of a PPDU carrying `psdu`, which includes the FCS.
 ///
 /// The average power of the result is about 52/4096 (the transform is scaled by 1/64, as in the standard's example).
@@ -100,3 +103,4 @@ pub fn transmit(psdu: &[u8], rate: Rate, options: TxOptions) -> Vec<Cf32> {
     }
     out
 }
+// ANCHOR_END: transmit

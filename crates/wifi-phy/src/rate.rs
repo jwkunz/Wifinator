@@ -97,10 +97,12 @@ impl Rate {
         Rate::ALL.into_iter().find(|r| r.signal_bits() == bits)
     }
 
+    // ANCHOR: data_symbols
     /// OFDM data symbols needed for a PSDU of `length` octets (equation 17-11).
     pub fn data_symbols(self, length: usize) -> usize {
         (16 + 8 * length + 6).div_ceil(self.n_dbps())
     }
+    // ANCHOR_END: data_symbols
 
     /// Duration of a whole PPDU in microseconds, without the 6 us signal extension used at 2.4 GHz.
     pub fn duration_us(self, length: usize) -> u32 {
