@@ -22,6 +22,10 @@
 - [Security: WPA2](mac/security.md)
 - [Meeting Linux, and testing without a radio](mac/linux.md)
 
+# The FPGA
+
+- [The transmitter in logic](fpga/transmitter.md)
+
 # Engineering practice
 
 - [Knowing that it is right](practice/verification.md)

@@ -9,7 +9,7 @@ M0 and M1 need no board and can run side by side. Versions follow features; **1.
 | M2 | A beacon from the board, over a cable | a USB adapter in monitor mode shows it |
 | M3 | Recording on the board | the model decodes frames recorded from a commercial device |
 | M4 | Receiver in the FPGA | it matches the model on the test vectors and receives live frames |
-| M5 | Transmitter and low MAC in the FPGA | a commercial device accepts our ACKs, with the reply time measured |
+| M5 | Transmitter (**simulated, 0.5.0**) and low MAC in the FPGA | a commercial device accepts our ACKs, with the reply time measured |
 | M6 | Daemon on the board | a phone joins and passes traffic, over cables |
 | M7 | Over the air | RF front end built and local transmission rules checked |
 

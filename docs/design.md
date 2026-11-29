@@ -1,7 +1,7 @@
 # Design
 
-Draft of 2026-11-28. The Rust model of the PHY and the access point software exist; nothing in the FPGA is built or
-measured yet.
+Draft of 2026-11-28. The Rust model of the PHY, the access point software and the FPGA transmitter (in simulation)
+exist; nothing has run on the board.
 
 ## Scope of the first release
 
@@ -74,6 +74,12 @@ latency budget.
 | `wifi-sim` | channel simulator, packet error measurements, the book's figures |
 | `wifi-mac` | the access point's protocol logic, without I/O; WPA2 with RustCrypto primitives (MIT or Apache-2.0) |
 | `wifi-ap` | the daemon: TAP, event loop, `hwsim` radio |
+
+## The FPGA transmitter
+
+`hdl/tx/wifi_tx.v`: a start handshake (rate, length, scrambler seed), an octet stream in, a sample stream out. It needs
+a clock of at least 7 times the sample rate. Its arithmetic is `wifi_phy::fixed`; ROM files in `hdl/gen` are generated
+by `hdl_data`.
 
 ## Verification
 

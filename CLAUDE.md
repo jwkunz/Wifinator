@@ -28,6 +28,12 @@ IEEE Std 802.11-2016 (the maintainer's own copy; ask for its path, never commit 
 `scripts/extract_annex_vectors.py <pdf>` writes the Annex I test vectors to `reference/`, which git ignores; the
 tests that use them are skipped without them.
 
+## The FPGA
+
+`hdl/tx` (Verilog, `default_nettype none`). `wifi_phy::fixed` defines the arithmetic bit for bit: change both together,
+regenerate ROMs with `cargo run -p wifi-sim --bin hdl_data -- roms hdl/gen`, then `scripts/sim-tx.sh` and
+`scripts/synth-tx.sh`. On this machine Vivado is in `~/AMD/2025.2`; the scripts set the library path its tools need.
+
 ## Rules
 
 - Implement from the IEEE 802.11 standard. Do not read, copy or adapt openwifi (AGPL) source.

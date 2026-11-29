@@ -11,6 +11,7 @@ pub mod complex;
 pub mod conv;
 pub mod crc;
 pub mod fft;
+pub mod fixed;
 pub mod interleave;
 pub mod mapping;
 pub mod ofdm;

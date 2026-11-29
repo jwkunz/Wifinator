@@ -2,6 +2,7 @@
 //!
 //! Everything is driven by a seeded generator, so every run can be repeated.
 
+pub mod hdl;
 pub mod per;
 pub mod rng;
 

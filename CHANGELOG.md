@@ -2,6 +2,17 @@
 
 Versions count features on the way to 1.0.0, the first release with working Wi-Fi.
 
+## 0.5.0 (2026-11-28)
+
+The transmitter in Verilog (part of milestone M5).
+
+- `hdl/tx`: 6 to 54 Mb/s, PSDU octets in, 20 MS/s samples out; own IFFT, no vendor signal processing blocks.
+- `wifi_phy::fixed`: the integer model that defines its arithmetic; it matches the standard's example within the
+  table's rounding.
+- The simulation (`scripts/sim-tx.sh`) matches the model bit for bit on 29 frames of all rates, with random stalls and
+  at the real sample pace. Timing and size from `scripts/synth-tx.sh` are in the book.
+- Not connected to a converter and **never run on a board**. No low-level MAC.
+
 ## 0.4.0 (2026-11-28)
 
 The access point daemon, `wifinator-ap`.

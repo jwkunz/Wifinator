@@ -111,6 +111,19 @@ fn every_transmitted_sample() {
 }
 // ANCHOR_END: samples
 
+/// The fixed-point model, which the FPGA logic reproduces bit for bit, also matches the standard's samples.
+#[test]
+fn fixed_point_samples() {
+    let (Some(psdu), Some(want)) = (psdu(), packet()) else { return };
+    let got = wifi_phy::fixed::transmit(&psdu, RATE, SEED);
+    assert_eq!(got.len(), want.len());
+    for (n, (g, w)) in got.iter().zip(&want).enumerate() {
+        let g = Cf32::new(f32::from(g[0]), f32::from(g[1])).scale(1.0 / wifi_phy::fixed::ONE as f32);
+        // Half of the table's last decimal, and a little for our own rounding.
+        assert!((g.re - w.re).abs() <= 0.0011 && (g.im - w.im).abs() <= 0.0011, "sample {n}: {g:?}, {w:?}");
+    }
+}
+
 #[test]
 fn receives_the_standards_samples() {
     let (Some(psdu), Some(packet)) = (psdu(), packet()) else { return };
