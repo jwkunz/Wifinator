@@ -1,0 +1,9 @@
+[package]
+name = "wifi-phy"
+description = "Reference model of the IEEE 802.11 OFDM PHY (6 to 54 Mb/s, 20 MHz)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]

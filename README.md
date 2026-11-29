@@ -4,7 +4,13 @@ An IEEE 802.11 implementation of our own for the AMD RFSoC 4x2, under the MIT li
 2.4 GHz access point (OFDM rates, WPA2 or open) that ordinary devices can join, with the radio logic in the FPGA and
 the access point itself written in Rust.
 
-**Status: under construction.** Nothing runs on the board yet. See the [changelog](CHANGELOG.md).
+**Status: under construction.** The Rust model of the radio's physical layer works in simulation; nothing runs on
+the board yet. See the [changelog](CHANGELOG.md).
+
+```console
+$ cargo test                                      # the standard's example is checked if you have its vectors
+$ cargo run --release -p wifi-sim --bin per       # packet error ratio against signal to noise ratio
+```
 
 - [Design](docs/design.md) and [roadmap](docs/roadmap.md)
 - Decisions: [Linux interface](docs/decisions/0001-linux-interface.md),
