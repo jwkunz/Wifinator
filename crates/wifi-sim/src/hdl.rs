@@ -2,8 +2,10 @@
 
 use crate::Rng;
 use std::fmt::Write as _;
-use wifi_phy::fixed::{self, Iq};
-use wifi_phy::{Rate, crc, interleave};
+use wifi_phy::fixed::viterbi::{WINDOW, quantize};
+use wifi_phy::fixed::{self, Iq, rx};
+use wifi_phy::rate::CodeRate;
+use wifi_phy::{Rate, crc, interleave, signal, tx};
 
 /// An 18-bit two's complement field.
 fn field(v: i32) -> u64 {
@@ -68,6 +70,117 @@ pub fn tx_vectors(seed: u64) -> String {
         }
         for [i, q] in samples {
             let _ = writeln!(out, "{:04x}{:04x}", i as u16, q as u16);
+        }
+    }
+    out
+}
+
+/// Soft values for coded bits: plus or minus `amplitude`, with Gaussian noise of `sigma` times that.
+fn noisy_soft(bits: &[u8], amplitude: f32, sigma: f32, rng: &mut Rng) -> Vec<i8> {
+    bits.iter()
+        .map(|&b| {
+            let noise = rng.complex_gaussian(2.0).re * sigma;
+            let clean = if b == 1 { 1.0 } else { -1.0 };
+            quantize(amplitude * (clean + noise), rx::SOFT_BITS)
+        })
+        .collect()
+}
+
+fn random_bits(count: usize, rng: &mut Rng) -> Vec<u8> {
+    (0..count).map(|_| (rng.next_u64() >> 63) as u8).collect()
+}
+
+/// Blocks for the Viterbi decoder's test bench: for each, the number of steps, the soft pairs as `a b`, then the
+/// expected bits.
+pub fn viterbi_vectors(seed: u64) -> String {
+    let mut rng = Rng::new(seed);
+    // Lengths on both sides of each point where the traceback behaves differently.
+    let mut lengths =
+        vec![1, 7, 24, 95, 96, 97, 159, 160, 161, 162, 223, 224, 225, 288, 289, 1000, 8214, 16, 160, 224, 2, 3000];
+    lengths.extend((0..20).map(|_| 1 + (rng.next_u64() % 700) as usize));
+    let mut out = String::new();
+    let _ = writeln!(out, "{}", lengths.len());
+    for (case, steps) in lengths.into_iter().enumerate() {
+        // A terminated message when long enough for its tail, with more or less noise; every seventh is pure noise.
+        let mut message = random_bits(steps, &mut rng);
+        let tail = steps.min(6);
+        message[steps - tail..].fill(0);
+        let sigma = [0.0, 0.5, 0.8, 1.1, 0.6][case % 5];
+        let soft = if case % 7 == 6 {
+            (0..2 * steps).map(|_| (rng.next_u64() % 31) as i8 - 15).collect()
+        } else {
+            noisy_soft(&wifi_phy::conv::encode(&message), 8.0, sigma, &mut rng)
+        };
+        let decoded = fixed::viterbi::decode(&soft, WINDOW);
+        let _ = writeln!(out, "{steps}");
+        for pair in soft.chunks(2) {
+            let _ = writeln!(out, "{} {}", pair[0], pair[1]);
+        }
+        for bit in decoded {
+            let _ = writeln!(out, "{bit}");
+        }
+    }
+    out
+}
+
+/// Fields for the receive chain's test bench. For each, `is_signal rate_bits length count`, then `count` soft values,
+/// then for SIGNAL `ok rate_bits length` or for DATA `scrambler_ok fcs_ok` and the PSDU's octets in hexadecimal.
+pub fn rx_vectors(seed: u64) -> String {
+    let mut rng = Rng::new(seed);
+    let mut cases: Vec<(Option<(Rate, usize)>, f32)> = Vec::new();
+    for (i, rate) in Rate::ALL.into_iter().enumerate() {
+        for (j, length) in [1, 14, 100 + 7 * i].into_iter().enumerate() {
+            // Clean, noisy but mostly correctable, and too noisy.
+            cases.push((None, 0.0));
+            cases.push((Some((rate, length)), [0.0, 0.5, 0.9][(i + j) % 3]));
+        }
+    }
+    cases.extend([
+        (Some((Rate::Mbps54, 1536)), 0.35),
+        (Some((Rate::Mbps6, 400)), 0.8),
+        (Some((Rate::Mbps48, 4095)), 0.3),
+    ]);
+    cases.extend((0..6).map(|i| (None, [0.7, 1.5, 3.0][i % 3])));
+
+    let mut out = String::new();
+    let _ = writeln!(out, "{}", cases.len());
+    for (field, sigma) in cases {
+        match field {
+            None => {
+                let rate = Rate::ALL[(rng.next_u64() % 8) as usize];
+                let length = 1 + (rng.next_u64() % 4095) as usize;
+                let coded = tx::code_and_interleave(&signal::encode(rate, length), CodeRate::Half, 48);
+                let soft = noisy_soft(&coded, 8.0, sigma, &mut rng);
+                let bits = rx::signal_bits(&soft);
+                let number =
+                    |range: std::ops::Range<usize>| range.rev().fold(0u32, |a, i| (a << 1) | u32::from(bits[i]));
+                let _ = writeln!(out, "1 0 0 {}", soft.len());
+                for v in &soft {
+                    let _ = writeln!(out, "{v}");
+                }
+                let ok = signal::decode(&bits).is_some();
+                let _ = writeln!(out, "{} {} {}", u8::from(ok), number(0..4), number(5..17));
+            }
+            Some((rate, length)) => {
+                let mut psdu = rng.bytes(length);
+                if length > 4 {
+                    psdu.truncate(length - 4);
+                    crc::append_fcs(&mut psdu);
+                }
+                let mut data = tx::data_bits(&psdu, rate);
+                tx::scramble(&mut data, length, 1 + (rng.next_u64() % 127) as u8);
+                let coded = tx::code_and_interleave(&data, rate.code_rate(), rate.n_cbps());
+                let soft = noisy_soft(&coded, 8.0, sigma, &mut rng);
+                let got = rx::data(&soft, rate, length);
+                let _ = writeln!(out, "0 {} {length} {}", rate.signal_bits(), soft.len());
+                for v in &soft {
+                    let _ = writeln!(out, "{v}");
+                }
+                let _ = writeln!(out, "{} {}", u8::from(got.scrambler_ok), u8::from(got.fcs_ok));
+                for byte in got.psdu {
+                    let _ = writeln!(out, "{byte:02x}");
+                }
+            }
         }
     }
     out

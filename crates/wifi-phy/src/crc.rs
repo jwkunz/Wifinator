@@ -21,6 +21,12 @@ pub fn crc32(data: &[u8]) -> u32 {
     !data.iter().fold(!0u32, |c, &b| TABLE[((c ^ u32::from(b)) & 0xff) as usize] ^ (c >> 8))
 }
 
+/// Whether the CRC register, run over `data` including any FCS, ends at the value a correct frame leaves: how
+/// hardware checks the FCS without knowing where it starts. Agrees with [`check_fcs`] for four octets or more.
+pub fn residue_ok(data: &[u8]) -> bool {
+    !crc32(data) == 0xdebb_20e3
+}
+
 /// Appends the FCS to a frame, making it a PSDU.
 pub fn append_fcs(frame: &mut Vec<u8>) {
     let fcs = crc32(frame);
@@ -50,8 +56,10 @@ mod tests {
         let mut psdu = b"a frame".to_vec();
         append_fcs(&mut psdu);
         assert!(check_fcs(&psdu));
+        assert!(residue_ok(&psdu));
         psdu[2] ^= 4;
         assert!(!check_fcs(&psdu));
+        assert!(!residue_ok(&psdu));
         assert!(!check_fcs(&psdu[..3]));
     }
 }

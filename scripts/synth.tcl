@@ -1,10 +1,12 @@
-# Synthesises, places and routes the transmitter on its own (out of context) for the RFSoC 4x2's chip at speed grade -1,
-# and reports timing and resources. Run by scripts/synth-tx.sh.
+# Synthesises, places and routes one block on its own (out of context) for the RFSoC 4x2's chip at speed grade -1, and
+# reports timing and resources. Run by scripts/synth.sh.
 set root [lindex $argv 0]
 set period [lindex $argv 1]
-read_verilog [glob $root/hdl/tx/*.v]
-read_mem [glob $root/hdl/gen/tx_*.mem]
-synth_design -top wifi_tx -part xczu48dr-ffvg1517-1-e -mode out_of_context
+set top [lindex $argv 2]
+set sources [lindex $argv 3]
+read_verilog [glob $root/hdl/$sources/*.v]
+read_mem [glob $root/hdl/gen/*.mem]
+synth_design -top $top -part xczu48dr-ffvg1517-1-e -mode out_of_context
 create_clock -period $period -name clk [get_ports clk]
 # Neighbours are assumed to register their signals and to sit nearby.
 set_input_delay -clock clk 0.5 [get_ports -filter {DIRECTION == IN && NAME != clk}]

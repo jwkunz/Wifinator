@@ -15,7 +15,7 @@ every width and every rounding:
 - every rounding is to nearest, ties upward.
 
 ```rust,ignore
-{{#include ../../../crates/wifi-phy/src/fixed.rs:butterfly}}
+{{#include ../../../crates/wifi-phy/src/fixed/mod.rs:butterfly}}
 ```
 
 Two comparisons follow, each of a different kind:
@@ -91,7 +91,7 @@ out of step with it.
 
 ## Does it fit, and is it fast enough?
 
-Simulation says nothing about timing. `scripts/synth-tx.sh` synthesises, places and routes the transmitter for the
+Simulation says nothing about timing. `scripts/synth.sh tx` synthesises, places and routes the transmitter for the
 board's chip, assuming the slower speed grade:
 
 {{#include ../generated/synth_tx.md}}

@@ -25,6 +25,7 @@
 # The FPGA
 
 - [The transmitter in logic](fpga/transmitter.md)
+- [The receiver: from soft bits to octets](fpga/decoder.md)
 
 # Engineering practice
 

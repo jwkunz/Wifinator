@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //
 // 64-point inverse FFT, radix 2, decimation in time, one butterfly per clock, scaled by 1/2 in each of its six stages.
-// The arithmetic is defined by crates/wifi-phy/src/fixed.rs and must match it bit for bit.
+// The arithmetic is defined by crates/wifi-phy/src/fixed/mod.rs and must match it bit for bit.
 //
 // Use: pulse `clear` to zero the working memory, write the non-zero subcarriers by bin number, pulse `start`, wait
 // for the `done` pulse, then read the samples in natural order. Do not write or read while `busy`.

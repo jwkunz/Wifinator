@@ -13,8 +13,9 @@ pub mod demod;
 pub mod sync;
 
 use crate::complex::Cf32;
+use crate::fixed::viterbi::quantize;
 use crate::ofdm::SYMBOL;
-use crate::rate::{CodeRate, Rate};
+use crate::rate::Rate;
 use crate::scrambler::Scrambler;
 use crate::{SAMPLE_RATE, bits, conv, crc, interleave, signal, viterbi};
 
@@ -29,11 +30,29 @@ pub struct RxConfig {
     /// Limit the channel estimate to this many samples of impulse response, which removes most of its noise, unless
     /// the channel is evidently longer. `None` always uses the raw estimate.
     pub channel_taps: Option<usize>,
+    /// Decode as the FPGA does, with quantised soft values and a limited traceback, instead of in floating point.
+    pub fixed_decoder: Option<FixedDecoder>,
+}
+
+/// Settings of the hardware-like decoder.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct FixedDecoder {
+    /// Bits of a soft value, the sign included.
+    pub bits: u32,
+    /// Steps per half the distance between constellation points, on a subcarrier of average strength.
+    pub scale: f32,
+    pub window: crate::fixed::viterbi::Window,
+}
+
+impl Default for FixedDecoder {
+    fn default() -> Self {
+        Self { bits: 5, scale: 8.0, window: crate::fixed::viterbi::WINDOW }
+    }
 }
 
 impl Default for RxConfig {
     fn default() -> Self {
-        Self { detect: sync::DetectConfig::default(), timing_backoff: 4, channel_taps: Some(16) }
+        Self { detect: sync::DetectConfig::default(), timing_backoff: 4, channel_taps: Some(16), fixed_decoder: None }
     }
 }
 
@@ -74,6 +93,28 @@ pub enum RxError {
     Scrambler,
 }
 
+impl Receiver {
+    /// The factor that turns the demodulator's soft values into units of half the distance between constellation
+    /// points on a subcarrier of average strength: the hardware's scale, which does not depend on the noise.
+    fn soft_unit(&self, estimate: &channel::Estimate, modulation: crate::mapping::Modulation) -> f32 {
+        let used = estimate.channel.iter().filter(|h| h.norm_sqr() > 0.0);
+        let (sum, count) = used.fold((0.0, 0), |(s, n), h| (s + h.norm_sqr(), n + 1));
+        let k = modulation.scale();
+        estimate.noise / (k * k * (sum / count.max(1) as f32).max(1e-20))
+    }
+
+    /// Viterbi decoding of a terminated block.
+    fn decode(&self, soft: &[f32], unit: f32) -> Vec<u8> {
+        match self.config.fixed_decoder {
+            None => viterbi::decode(soft, true),
+            Some(fixed) => {
+                let soft: Vec<i8> = soft.iter().map(|&v| quantize(v * unit * fixed.scale, fixed.bits)).collect();
+                crate::fixed::viterbi::decode(&soft, fixed.window)
+            }
+        }
+    }
+}
+
 /// The reference receiver.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Receiver {
@@ -111,7 +152,8 @@ impl Receiver {
 
         let bpsk = crate::mapping::Modulation::Bpsk;
         let soft = demod.symbol(samples, bpsk).ok_or(RxError::Truncated)?;
-        let signal_bits = viterbi::decode(&interleave::deinterleave(&soft, 48), true);
+        let deinterleaved = interleave::deinterleave(&soft, 48);
+        let signal_bits = self.decode(&deinterleaved, self.soft_unit(&estimate, bpsk));
         let (rate, length) = signal::decode(&signal_bits).ok_or(RxError::Signal)?;
 
         let symbols = rate.data_symbols(length);
@@ -121,7 +163,11 @@ impl Receiver {
             soft.extend(demod.symbol(samples, rate.modulation()).ok_or(RxError::Truncated)?);
         }
         let soft = interleave::deinterleave(&soft, rate.n_cbps());
-        let (psdu, scrambler_state) = decode_data(&soft, rate.code_rate(), length)?;
+        let unit = self.soft_unit(&estimate, rate.modulation());
+        let soft = conv::depuncture(&soft, rate.code_rate());
+        // The encoder returns to zero after the tail; the pad bits behind it carry nothing.
+        let used = 16 + 8 * length + 6;
+        let (psdu, scrambler_state) = descramble(self.decode(&soft[..2 * used], unit), length)?;
 
         let fcs_ok = crc::check_fcs(&psdu);
         Ok(RxFrame {
@@ -140,12 +186,8 @@ impl Receiver {
     // ANCHOR_END: decode_at
 }
 
-/// Decodes the deinterleaved soft bits of a DATA field into the PSDU, and returns the scrambler state with it.
-pub fn decode_data(soft: &[f32], code_rate: CodeRate, length: usize) -> Result<(Vec<u8>, u8), RxError> {
-    let soft = conv::depuncture(soft, code_rate);
-    // The encoder returns to zero after the tail; the pad bits behind it carry nothing.
-    let used = 16 + 8 * length + 6;
-    let mut data = viterbi::decode(&soft[..2 * used], true);
+/// Undoes the scrambling of decoded DATA bits and returns the PSDU with the scrambler's state.
+pub fn descramble(mut data: Vec<u8>, length: usize) -> Result<(Vec<u8>, u8), RxError> {
     let mut first = [0u8; 7];
     first.copy_from_slice(&data[..7]);
     let mut scrambler = Scrambler::from_first_bits(&first).ok_or(RxError::Scrambler)?;

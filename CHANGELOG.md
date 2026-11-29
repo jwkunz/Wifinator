@@ -2,6 +2,18 @@
 
 Versions count features on the way to 1.0.0, the first release with working Wi-Fi.
 
+## 0.6.0 (2026-11-29)
+
+The receiver's decoding chain in Verilog (part of milestone M4).
+
+- `hdl/rx`: deinterleaver and depuncturer, a soft-input Viterbi decoder (64 states in parallel, traceback depth 96),
+  descrambler and frame checksum; SIGNAL field decoding.
+- `wifi_phy::fixed::{viterbi, rx}` define it; `scripts/sim-rx.sh` matches them bit for bit, noisy input included.
+- Measured in simulation: with 5-bit soft values and this traceback the loss against floating point is about 0.1 dB.
+- 82 Mb/s at 200 MHz; meets timing on the xczu48dr (-1).
+- `scripts/synth-tx.sh` became `scripts/synth.sh tx|rx_bits`.
+- **No front end** (detection, synchronisation, FFT, equaliser) and never run on a board.
+
 ## 0.5.0 (2026-11-28)
 
 The transmitter in Verilog (part of milestone M5).

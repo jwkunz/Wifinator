@@ -5,9 +5,9 @@ AMD RFSoC 4x2 board. This book explains how it works and how it was built. It is
 of electrical and computer engineering.
 
 > **Work in progress.** The project is on its way to version 1.0.0, the first release with working Wi-Fi. So far the
-> *model* of the radio's physical layer and the access point software run on a computer, and the FPGA *transmitter*
-> passes simulation. The FPGA receiver and low-level MAC, and operation on the board, are not built yet; their
-> chapters will appear as they are.
+> *model* of the radio's physical layer and the access point software run on a computer, and in the FPGA the
+> *transmitter* and the receiver's *decoding* half pass simulation. The receiver's front end, the low-level MAC and
+> operation on the board are not built yet; their chapters will appear as they are.
 
 ## The goal
 

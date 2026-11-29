@@ -5,6 +5,7 @@
 pub mod hdl;
 pub mod per;
 pub mod rng;
+pub mod study;
 
 pub use rng::Rng;
 use wifi_phy::{Cf32, SAMPLE_RATE};

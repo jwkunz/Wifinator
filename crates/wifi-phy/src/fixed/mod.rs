@@ -1,9 +1,13 @@
-//! The transmitter in fixed-point arithmetic: the exact reference for the FPGA logic.
+//! Fixed-point arithmetic as the FPGA does it, starting with the transmitter: the exact reference for the logic.
 //!
-//! The Verilog in `hdl/tx` must produce these samples bit for bit, so every rounding is defined here.
+//! The Verilog in `hdl/tx` must produce these samples bit for bit, so every rounding is defined here. The
+//! receiver's fixed-point blocks are in the submodules.
 //!
 //! Numbers are integers with 15 fraction bits ("Q15"): [`ONE`] stands for 1.0. Values are held in 18 bits, which
 //! suits the FPGA's multipliers, and the output samples are saturated to 16.
+
+pub mod rx;
+pub mod viterbi;
 
 use crate::conv;
 use crate::fft::N;

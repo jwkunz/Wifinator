@@ -81,6 +81,18 @@ latency budget.
 a clock of at least 7 times the sample rate. Its arithmetic is `wifi_phy::fixed`; ROM files in `hdl/gen` are generated
 by `hdl_data`.
 
+## The FPGA receiver
+
+Built from the back. `hdl/rx/wifi_rx_bits.v` takes 5-bit soft values and gives the decoded SIGNAL field or the
+checked PSDU. Still to do, in front of it: packet detection, frequency and timing synchronisation, FFT, channel
+estimation, equaliser with pilot tracking, and the soft demapper, whose output is scaled to about 8 steps per half
+point spacing on a subcarrier of average strength.
+
+| Choice | Value | Measured cost against floating point |
+|---|---|---|
+| Soft value width | 5 bits | about 0.1 dB |
+| Traceback | depth 96, 64 bits at a time, from state 0 | about 0.1 dB |
+
 ## Verification
 
 A Rust model of the transmitter and receiver comes first. It produces the test vectors for the Verilog and HLS test

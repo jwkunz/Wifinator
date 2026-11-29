@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //
 // IEEE 802.11 OFDM transmitter, 6 to 54 Mb/s in 20 MHz: PSDU octets in, baseband samples out. It reproduces
-// crates/wifi-phy/src/fixed.rs bit for bit.
+// crates/wifi-phy/src/fixed/mod.rs bit for bit.
 //
 // Give the frame's rate, length and scrambler seed with `start_valid`/`start_ready`, then its octets (the FCS
 // included) on the `s_` stream. The samples of the whole PPDU, preamble first, appear on the `m_` stream, 16-bit I

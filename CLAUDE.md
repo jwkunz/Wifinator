@@ -31,9 +31,9 @@ the tests that use them are skipped without them.
 
 ## The FPGA
 
-`hdl/tx` (Verilog, `default_nettype none`). `wifi_phy::fixed` defines the arithmetic bit for bit: change both together,
-regenerate ROMs with `cargo run -p wifi-sim --bin hdl_data -- roms hdl/gen`, then `scripts/sim-tx.sh` and
-`scripts/synth-tx.sh`. On this machine Vivado is in `~/AMD/2025.2`; the scripts set the library path its tools need.
+`hdl/tx`, `hdl/rx` (Verilog, `default_nettype none`). `wifi_phy::fixed` defines the arithmetic bit for bit: change
+model and logic together, regenerate ROMs with `cargo run -p wifi-sim --bin hdl_data -- roms hdl/gen`, then
+`scripts/sim-tx.sh`, `scripts/sim-rx.sh` and `scripts/synth.sh tx|rx_bits`. On this machine Vivado is in `~/AMD/2025.2`; the scripts set the library path its tools need.
 
 ## Rules
 
